@@ -1,0 +1,27 @@
+// MongoDB Interactive Shell Commands for Question 4
+
+// Q.4.1 create database called members_st10322821.
+use members_st10322821
+
+// Q.4.2 In a collection called members, create the following data:
+db.members.insertMany([
+    {
+        "Member Name": "Debbie",
+        "Member Surname": "Theart",
+        "Member DOB": ISODate("1980-03-17T00:00:00Z")
+    },
+    {
+        "Member Name": "Thomas",
+        "Member Surname": "Duncan",
+        "Member DOB": ISODate("1986-08-12T00:00:00Z")
+    }
+])
+
+// Q.4.3 get a list of all notes in the collection (Interpreted as "all documents")
+db.members.find({})
+
+// Q.4.4 query all notes of members born after (not including) 1980-03-17
+// Assuming the user intended to complete the query with a date. Using the DOB of the first member as a logical query point.
+db.members.find({
+    "Member DOB": { $gt: ISODate("1980-03-17T00:00:00Z") }
+})
